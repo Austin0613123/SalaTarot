@@ -74,7 +74,7 @@ final class SalaAuthAPI {
     static let shared = SalaAuthAPI()
 
     /// 正式上線的雲端後端 HTTPS 網址（部署 Railway / Render 後填入此處或 Info.plist 的 SALA_API_BASE_URL）
-    private static let productionBaseURL = ""
+    private static let productionBaseURL = "https://sala-tarot-backend.onrender.com"
 
     let baseURL: String
 

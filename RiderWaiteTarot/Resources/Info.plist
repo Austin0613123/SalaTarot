@@ -22,15 +22,8 @@
 	<string>1</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsLocalNetworking</key>
-		<true/>
-	</dict>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>Sala 需要連線至本機區網伺服器以進行會員帳號註冊與登入驗證。</string>
 	<key>SALA_API_BASE_URL</key>
-	<string></string>
+	<string>https://sala-tarot-backend.onrender.com</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
