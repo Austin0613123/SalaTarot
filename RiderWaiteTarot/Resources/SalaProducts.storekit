@@ -1,0 +1,115 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "zh_TW",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "A1B2C3D4-5678-4A9B-8C0D-112233445566",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "38.00",
+      "familyShareable" : false,
+      "internalID" : "SALA_SINGLE_001",
+      "localizations" : [
+        {
+          "description" : "由店主 Sala 親自為您的問題抽 1 張韋特塔羅牌並附上專屬文字或語音解答。",
+          "displayName" : "單牌深度占卜",
+          "locale" : "zh_TW"
+        }
+      ],
+      "productID" : "com.austin0613.SalaTarot.single_reading",
+      "referenceName" : "單牌深度占卜",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "228.00",
+      "familyShareable" : false,
+      "internalID" : "SALA_SPREAD_002",
+      "localizations" : [
+        {
+          "description" : "由店主 Sala 親自為您的問題展開三張牌陣深度解析，呈現實際抽牌、實拍與文字／語音詳細回覆。",
+          "displayName" : "三張牌陣深度占卜",
+          "locale" : "zh_TW"
+        }
+      ],
+      "productID" : "com.austin0613.SalaTarot.spread_reading",
+      "referenceName" : "三張牌陣深度占卜",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "168.00",
+      "familyShareable" : false,
+      "internalID" : "SALA_CANDLE_003",
+      "localizations" : [
+        {
+          "description" : "預約本月固定點蠟燭許願儀式一次，儀式後於 App 內獲得專屬點燃實拍照與燭光能量解讀。",
+          "displayName" : "本月許願點蠟燭（單月預約）",
+          "locale" : "zh_TW"
+        }
+      ],
+      "productID" : "com.austin0613.SalaTarot.candle_single",
+      "referenceName" : "本月許願點蠟燭（單月預約）",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "zh_HK",
+    "_storefront" : "HKG",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "SALA_CANDLE_GROUP_01",
+      "localizations" : [
+        {
+          "description" : "每月固定一次由 Sala 親自為你點燃許願蠟燭，並於 App 內送上專屬實拍燭火與能量解讀回信。",
+          "displayName" : "Sala 每月點蠟燭守護",
+          "locale" : "zh_TW"
+        }
+      ],
+      "name" : "Sala 每月點蠟燭守護",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "138.00",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "SALA_CANDLE_SUB_004",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "每月自動保留固定點蠟燭儀式名額，儀式後於 App 內收取專屬燭火實拍照與祝福解讀。",
+              "displayName" : "每月點蠟燭守護訂閱",
+              "locale" : "zh_TW"
+            }
+          ],
+          "productID" : "com.austin0613.SalaTarot.candle_monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "每月點蠟燭守護訂閱",
+          "subscriptionGroupID" : "SALA_CANDLE_GROUP_01",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

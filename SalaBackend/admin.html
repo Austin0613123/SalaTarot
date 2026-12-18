@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sala 店主工作台 · 親算與每月點蠟燭管理</title>
+  <style>
+    :root {
+      --bg: #FAF8F2;
+      --card: #FFFDF9;
+      --ink: #3E2F26;
+      --muted: #7C6B60;
+      --border: rgba(62, 47, 38, 0.22);
+      --gold: #9E7B4F;
+      --sage: #5E7D67;
+      --sage-bg: #EBF2EC;
+      --lav: #786996;
+      --lav-bg: #F0ECF7;
+      --rose: #B46A73;
+      --rose-bg: #F9EBED;
+      --amber: #A86D3A;
+      --amber-bg: #FAF0E2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Serif TC", sans-serif;
+      line-height: 1.55;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(250, 248, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 2px; font-family: Georgia, serif; }
+    .brand span { font-size: 12px; color: var(--muted); }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px 60px; }
+    .window-card {
+      background: var(--card);
+      border: 1.2px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(62, 47, 38, 0.05);
+    }
+    .window-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(62, 47, 38, 0.12);
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(245, 241, 232, 0.55);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dots { display: flex; gap: 6px; align-items: center; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.2px solid var(--ink); }
+    .dot.filled { background: var(--ink); }
+    .window-title { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .window-body { padding: 18px; }
+    .section-switch {
+      display: flex; gap: 8px; margin-bottom: 18px;
+      background: #F1ECE2; padding: 5px; border-radius: 14px;
+    }
+    .section-tab {
+      flex: 1; padding: 10px 14px; border: none; border-radius: 10px;
+      background: transparent; color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer;
+    }
+    .section-tab.active { background: var(--ink); color: #fff; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; font-weight: 600;
+    }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 16px;
+      font-size: 13.5px; font-weight: 700; cursor: pointer;
+      background: var(--ink); color: #fff;
+    }
+    .btn.secondary { background: #EFEAE0; color: var(--ink); }
+    .btn.sage { background: var(--sage); color: #fff; }
+    .btn.rose { background: var(--rose); color: #fff; }
+    .btn.amber { background: var(--amber); color: #fff; }
+    .btn.small { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: #FAF7F0; color: var(--ink);
+      font-size: 14px; font-family: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+    }
+    .badge.pending { background: var(--rose-bg); color: var(--rose); }
+    .badge.answered { background: var(--sage-bg); color: var(--sage); }
+    .badge.plan { background: var(--lav-bg); color: var(--lav); }
+    .badge.zodiac { background: var(--amber-bg); color: var(--amber); }
+    .meta { font-size: 12.5px; color: var(--muted); }
+    .question-box {
+      background: #F6F2EA; border-radius: 12px; padding: 12px 14px; margin: 10px 0 14px;
+    }
+    .card-row {
+      display: grid; grid-template-columns: 110px 1fr 90px 40px; gap: 8px;
+      align-items: center; margin-bottom: 8px;
+    }
+    @media (max-width: 640px) {
+      .card-row { grid-template-columns: 1fr 1fr; }
+    }
+    .media-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .preview-img { max-width: 220px; border-radius: 12px; border: 1px solid var(--border); margin-top: 8px; display: block; }
+    .err { color: var(--rose); font-size: 13px; font-weight: 600; margin-top: 8px; }
+    .ok { color: var(--sage); font-size: 13px; font-weight: 600; margin-top: 8px; }
+    .hidden { display: none !important; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>SALA</h1>
+    <span>@sala_tarot · 店主工作台</span>
+  </div>
+  <div id="header-actions" class="hidden">
+    <button class="btn secondary small" onclick="refreshCurrentSection()">重新整理</button>
+    <button class="btn secondary small" onclick="logoutAdmin()">登出</button>
+  </div>
+</header>
+
+<main>
+  <!-- 登入卡片（不顯示任何明碼預設密碼提示） -->
+  <div id="login-card" class="window-card" style="max-width: 420px; margin: 56px auto;">
+    <div class="window-bar">
+      <div class="dots"><div class="dot filled"></div><div class="dot"></div><div class="dot"></div></div>
+      <div class="window-title">店主安全驗證</div>
+    </div>
+    <div class="window-body">
+      <h2 style="margin:0 0 8px; font-size:18px;">登入 Sala 管理後台</h2>
+      <p class="meta" style="margin:0 0 14px;">查看客人的付費塔羅親算與每月點蠟燭願望，回覆實際抽牌、語音與實拍照。</p>
+      <input id="admin-password" type="password" placeholder="請輸入店主密碼" onkeydown="if(event.key==='Enter') loginAdmin()" />
+      <div id="login-err" class="err"></div>
+      <button class="btn" style="width:100%; margin-top:12px;" onclick="loginAdmin()">進入工作台</button>
+    </div>
+  </div>
+
+  <!-- 主工作台 -->
+  <div id="dashboard" class="hidden">
+    <div class="section-switch">
+      <button class="section-tab active" id="sec-tarot" onclick="switchSection('tarot')">塔羅親算訂單</button>
+      <button class="section-tab" id="sec-candle" onclick="switchSection('candle')">每月點蠟燭儀式</button>
+    </div>
+
+    <!-- 分頁 1：塔羅親算訂單 -->
+    <div id="tarot-section">
+      <div class="tabs">
+        <button class="tab active" id="tab-pending" onclick="setFilter('pending')">待解答</button>
+        <button class="tab" id="tab-answered" onclick="setFilter('answered')">已回覆</button>
+        <button class="tab" id="tab-all" onclick="setFilter('all')">全部訂單</button>
+      </div>
+      <div id="orders-container"></div>
+    </div>
+
+    <!-- 分頁 2：每月固定點蠟燭儀式 -->
+    <div id="candle-section" class="hidden">
+      <div class="window-card">
+        <div class="window-bar">
+          <div class="dots"><div class="dot filled"></div><div class="dot"></div><div class="dot"></div></div>
+          <div class="window-title">本月固定點蠟燭日期設定（即時同步至 App）</div>
+        </div>
+        <div class="window-body">
+          <div class="grid-2">
+            <div>
+              <label class="meta" style="display:block; margin-bottom:4px; font-weight:700;">下次固定點燭日期與時間</label>
+              <input id="cfg-ritual-date" placeholder="例如：2026 年 12 月 25 日 21:00" />
+            </div>
+            <div>
+              <label class="meta" style="display:block; margin-bottom:4px; font-weight:700;">本期儀式名稱</label>
+              <input id="cfg-ritual-title" placeholder="例如：12 月滿月許願點蠟燭儀式" />
+            </div>
+          </div>
+          <div style="margin-top:10px;">
+            <label class="meta" style="display:block; margin-bottom:4px; font-weight:700;">給客人的小公告</label>
+            <textarea id="cfg-ritual-note" style="min-height:70px;"></textarea>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; margin-top:10px;">
+            <button class="btn amber" onclick="saveCandleSettings()">更新點燭日期與公告</button>
+            <span id="cfg-msg" class="meta"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" id="ctab-pending" onclick="setCandleFilter('pending')">待點燃</button>
+        <button class="tab" id="ctab-lit" onclick="setCandleFilter('lit')">已點燃回信</button>
+        <button class="tab" id="ctab-all" onclick="setCandleFilter('all')">全部願望</button>
+      </div>
+      <div id="candles-container"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+let adminToken = localStorage.getItem('sala_admin_token') || '';
+let activeSection = 'tarot';
+let deckCatalog = [];
+let allOrders = [];
+let currentFilter = 'pending';
+let allCandles = [];
+let candleFilter = 'pending';
+
+const mediaDrafts = {}; // key: "tarot_1" or "candle_1"
+let activeRecorder = null;
+let activeRecordingKey = null;
+let recordedChunks = [];
+
+function authHeaders() {
+  return { 'Content-Type': 'application/json', 'X-Admin-Token': adminToken };
+}
+
+async function loginAdmin() {
+  const pw = document.getElementById('admin-password').value;
+  document.getElementById('login-err').textContent = '';
+  const res = await fetch('/api/admin/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password: pw })
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    document.getElementById('login-err').textContent = data.error || '登入失敗';
+    return;
+  }
+  adminToken = data.adminToken;
+  localStorage.setItem('sala_admin_token', adminToken);
+  await initDashboard();
+}
+
+function logoutAdmin() {
+  localStorage.removeItem('sala_admin_token');
+  adminToken = '';
+  document.getElementById('dashboard').classList.add('hidden');
+  document.getElementById('header-actions').classList.add('hidden');
+  document.getElementById('login-card').classList.remove('hidden');
+}
+
+async function initDashboard() {
+  document.getElementById('login-card').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+  document.getElementById('header-actions').classList.remove('hidden');
+  await loadDeck();
+  await Promise.all([loadOrders(), loadCandles()]);
+}
+
+function switchSection(sec) {
+  activeSection = sec;
+  document.getElementById('sec-tarot').classList.toggle('active', sec === 'tarot');
+  document.getElementById('sec-candle').classList.toggle('active', sec === 'candle');
+  document.getElementById('tarot-section').classList.toggle('hidden', sec !== 'tarot');
+  document.getElementById('candle-section').classList.toggle('hidden', sec !== 'candle');
+}
+
+function refreshCurrentSection() {
+  if (activeSection === 'tarot') loadOrders();
+  else loadCandles();
+}
+
+async function loadDeck() {
+  const res = await fetch('/api/admin/deck', { headers: authHeaders() });
+  if (res.status === 401) { logoutAdmin(); return; }
+  const data = await res.json();
+  deckCatalog = data.cards || [];
+}
+
+async function loadOrders() {
+  const res = await fetch('/api/admin/consultations', { headers: authHeaders() });
+  if (res.status === 401) { logoutAdmin(); return; }
+  const data = await res.json();
+  allOrders = data.consultations || [];
+  updateTarotCounts();
+  renderOrders();
+}
+
+async function loadCandles() {
+  const res = await fetch('/api/admin/candles', { headers: authHeaders() });
+  if (res.status === 401) { logoutAdmin(); return; }
+  const data = await res.json();
+  if (data.settings) {
+    document.getElementById('cfg-ritual-date').value = data.settings.nextRitualDate || '';
+    document.getElementById('cfg-ritual-title').value = data.settings.ritualTitle || '';
+    document.getElementById('cfg-ritual-note').value = data.settings.ritualNote || '';
+  }
+  allCandles = data.candles || [];
+  updateCandleCounts();
+  renderCandles();
+}
+
+async function saveCandleSettings() {
+  const msg = document.getElementById('cfg-msg');
+  msg.className = 'meta';
+  msg.textContent = '儲存中...';
+  const res = await fetch('/api/admin/candles/settings', {
+    method: 'PUT',
+    headers: authHeaders(),
+    body: JSON.stringify({
+      nextRitualDate: document.getElementById('cfg-ritual-date').value.trim(),
+      ritualTitle: document.getElementById('cfg-ritual-title').value.trim(),
+      ritualNote: document.getElementById('cfg-ritual-note').value.trim()
+    })
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    msg.className = 'err';
+    msg.textContent = data.error || '儲存失敗';
+    return;
+  }
+  msg.className = 'ok';
+  msg.textContent = '已更新！App 內的「本月點燭日」將即時同步顯示。';
+}
+
+function updateTarotCounts() {
+  const p = allOrders.filter(o => o.status === 'pending').length;
+  const a = allOrders.filter(o => o.status === 'answered').length;
+  document.getElementById('tab-pending').textContent = `待解答 (${p})`;
+  document.getElementById('tab-answered').textContent = `已回覆 (${a})`;
+  document.getElementById('tab-all').textContent = `全部訂單 (${allOrders.length})`;
+  document.getElementById('sec-tarot').textContent = `塔羅親算訂單${p > 0 ? ` (${p} 待解)` : ''}`;
+}
+
+function updateCandleCounts() {
+  const p = allCandles.filter(c => c.status === 'pending').length;
+  const l = allCandles.filter(c => c.status === 'lit').length;
+  document.getElementById('ctab-pending').textContent = `待點燃 (${p})`;
+  document.getElementById('ctab-lit').textContent = `已點燃回信 (${l})`;
+  document.getElementById('ctab-all').textContent = `全部願望 (${allCandles.length})`;
+  document.getElementById('sec-candle').textContent = `每月點蠟燭儀式${p > 0 ? ` (${p} 待點)` : ''}`;
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  ['pending', 'answered', 'all'].forEach(k => document.getElementById('tab-' + k).classList.toggle('active', k === f));
+  renderOrders();
+}
+
+function setCandleFilter(f) {
+  candleFilter = f;
+  ['pending', 'lit', 'all'].forEach(k => document.getElementById('ctab-' + k).classList.toggle('active', k === f));
+  renderCandles();
+}
+
+function deckOptionsHtml(selectedId) {
+  return deckCatalog.map(c =>
+    `<option value="${c.id}" ${c.id === selectedId ? 'selected' : ''}>${c.romanNumeral} ${c.nameZH} (${c.nameEN})</option>`
+  ).join('');
+}
+
+function defaultPositionTitle(cardCount, idx) {
+  if (cardCount === 1) return '核心指引';
+  return ['現況 / 過去', '關鍵 / 現在', '建議 / 未來'][idx] || `第 ${idx + 1} 張`;
+}
+
+function renderOrders() {
+  const list = allOrders.filter(o => currentFilter === 'all' ? true : o.status === currentFilter);
+  const el = document.getElementById('orders-container');
+  if (list.length === 0) {
+    el.innerHTML = `<div class="window-card"><div class="window-body meta" style="text-align:center; padding:34px;">目前沒有符合條件的塔羅親算訂單。</div></div>`;
+    return;
+  }
+  el.innerHTML = list.map(o => {
+    const u = o.user || {};
+    const birthInfo = `${u.birthDate || ''}${u.hasExactBirthTime ? ` ${String(u.birthHour).padStart(2,'0')}:${String(u.birthMinute).padStart(2,'0')} (${u.birthRegion})` : '（未填出生時間）'}`;
+    const cards = (o.drawnCards && o.drawnCards.length)
+      ? o.drawnCards
+      : Array.from({ length: o.cardCount || 1 }, (_, i) => ({
+          cardId: deckCatalog[0]?.id || 'major_00_fool',
+          isReversed: false,
+          positionTitle: defaultPositionTitle(o.cardCount || 1, i)
+        }));
+    const dKey = 'tarot_' + o.id;
+    return `
+      <div class="window-card" id="order-${o.id}">
+        <div class="window-bar">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge ${o.status}">${o.status === 'pending' ? '待解答' : '已回覆'}</span>
+            <span class="badge plan">${o.planTitle} · ${o.priceDisplay}</span>
+            ${u.zodiacSummary ? `<span class="badge zodiac">${escapeHtml(u.zodiacSummary)}</span>` : ''}
+            <span class="meta">#${o.id} · ${new Date(o.createdAt).toLocaleString('zh-TW')}</span>
+          </div>
+          <span class="meta">交易編號：${o.transactionId}</span>
+        </div>
+        <div class="window-body">
+          <div class="meta">客人：<strong>${escapeHtml(u.name || '')}</strong>（@${escapeHtml(u.username || '')}） · 生日：${escapeHtml(birthInfo)}</div>
+          <div class="question-box">
+            <div style="font-weight:700; margin-bottom:4px;">提問：${escapeHtml(o.question)}</div>
+            ${o.backgroundNote ? `<div class="meta" style="white-space:pre-wrap;">補充背景：${escapeHtml(o.backgroundNote)}</div>` : ''}
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:14px;">1. 記錄 Sala 實際抽出的牌</strong>
+              <button class="btn secondary small" onclick="addCardRow(${o.id})">+ 加抽一張輔助牌</button>
+            </div>
+            <div id="cards-wrap-${o.id}">
+              ${cards.map(c => cardRowHtml(c)).join('')}
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <strong style="font-size:14px;">2. 文字解牌內容</strong>
+            <textarea id="reply-text-${o.id}" style="margin-top:6px;" placeholder="寫下給客人的溫柔深度解答...">${escapeHtml(o.salaReply || '')}</textarea>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <strong style="font-size:14px;">3. 語音解答（可選，直接錄音或上傳 .m4a / .mp3）</strong>
+            <div class="media-row">
+              <button class="btn secondary small" id="rec-btn-${dKey}" onclick="toggleRecord('${dKey}')">開始錄音</button>
+              <label class="btn secondary small" style="display:inline-block;">
+                上傳音檔
+                <input type="file" accept="audio/*" style="display:none;" onchange="onAudioFile('${dKey}', this)" />
+              </label>
+            </div>
+            <div id="audio-preview-${dKey}" style="margin-top:8px;">
+              ${o.audioPath ? `<audio controls src="${o.audioPath}" style="width:100%; max-width:360px;"></audio>` : ''}
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <strong style="font-size:14px;">4. 實際桌牌實拍照（可選）</strong>
+            <div class="media-row">
+              <label class="btn secondary small" style="display:inline-block;">
+                選擇或拍攝照片
+                <input type="file" accept="image/*" style="display:none;" onchange="onPhotoFile('${dKey}', this)" />
+              </label>
+            </div>
+            <div id="photo-preview-${dKey}">
+              ${o.photoPath ? `<img class="preview-img" src="${o.photoPath}" alt="實拍照" />` : ''}
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px;">
+            <button class="btn sage" onclick="submitReply(${o.id})">${o.status === 'pending' ? '送出解答給客人' : '更新解答內容'}</button>
+            <span id="status-msg-${o.id}" class="meta"></span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderCandles() {
+  const list = allCandles.filter(c => candleFilter === 'all' ? true : c.status === candleFilter);
+  const el = document.getElementById('candles-container');
+  if (list.length === 0) {
+    el.innerHTML = `<div class="window-card"><div class="window-body meta" style="text-align:center; padding:34px;">目前沒有符合條件的點蠟燭許願名單。</div></div>`;
+    return;
+  }
+  el.innerHTML = list.map(c => {
+    const u = c.user || {};
+    const displayTheme = c.theme === '其他' && c.customTheme ? `其他：${c.customTheme}` : c.theme;
+    const dKey = 'candle_' + c.id;
+    return `
+      <div class="window-card" id="candle-${c.id}">
+        <div class="window-bar">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge ${c.status === 'pending' ? 'pending' : 'answered'}">${c.status === 'pending' ? '待點燃' : '已點燃回信'}</span>
+            <span class="badge plan">${escapeHtml(c.planTitle)} · ${escapeHtml(c.priceDisplay)}</span>
+            <span class="badge zodiac">主題：${escapeHtml(displayTheme)}</span>
+            ${u.zodiacSummary ? `<span class="badge" style="background:#EFEAE0; color:var(--ink);">${escapeHtml(u.zodiacSummary)}</span>` : ''}
+          </div>
+          <span class="meta">預約場次：${escapeHtml(c.ritualDate)}</span>
+        </div>
+        <div class="window-body">
+          <div class="meta">許願人：<strong>${escapeHtml(u.name || '')}</strong>（@${escapeHtml(u.username || '')}） · 生日：${escapeHtml(u.birthDate || '')}</div>
+          <div class="question-box">
+            <div style="font-weight:700; margin-bottom:4px;">本月願望：</div>
+            <div style="white-space:pre-wrap;">${escapeHtml(c.wishText)}</div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <strong style="font-size:14px;">1. 上傳點燃後的實拍燭火照</strong>
+            <div class="media-row">
+              <label class="btn secondary small" style="display:inline-block;">
+                選擇或拍攝燭火照
+                <input type="file" accept="image/*" style="display:none;" onchange="onPhotoFile('${dKey}', this)" />
+              </label>
+            </div>
+            <div id="photo-preview-${dKey}">
+              ${c.photoPath ? `<img class="preview-img" src="${c.photoPath}" alt="燭火實拍照" />` : ''}
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <strong style="font-size:14px;">2. 燭況能量解讀與祝福文字</strong>
+            <textarea id="candle-note-${c.id}" style="margin-top:6px;" placeholder="例如：燭火穩定明亮、蠟淚流向柔和，代表本月的願望能量正順利聚集中...">${escapeHtml(c.salaNote || '')}</textarea>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <strong style="font-size:14px;">3. 語音祝福（可選）</strong>
+            <div class="media-row">
+              <button class="btn secondary small" id="rec-btn-${dKey}" onclick="toggleRecord('${dKey}')">開始錄音</button>
+              <label class="btn secondary small" style="display:inline-block;">
+                上傳音檔
+                <input type="file" accept="audio/*" style="display:none;" onchange="onAudioFile('${dKey}', this)" />
+              </label>
+            </div>
+            <div id="audio-preview-${dKey}" style="margin-top:8px;">
+              ${c.audioPath ? `<audio controls src="${c.audioPath}" style="width:100%; max-width:360px;"></audio>` : ''}
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:12px;">
+            <button class="btn amber" onclick="submitCandleComplete(${c.id})">${c.status === 'pending' ? '標記已點燃並寄出燭光回信' : '更新燭光回信'}</button>
+            <span id="candle-msg-${c.id}" class="meta"></span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function cardRowHtml(c) {
+  return `
+    <div class="card-row" data-card-row>
+      <input type="text" data-pos value="${escapeHtml(c.positionTitle || '')}" placeholder="牌位名稱" />
+      <select data-card-id>${deckOptionsHtml(c.cardId)}</select>
+      <select data-reversed>
+        <option value="false" ${!c.isReversed ? 'selected' : ''}>正位</option>
+        <option value="true" ${c.isReversed ? 'selected' : ''}>逆位</option>
+      </select>
+      <button class="btn secondary small" onclick="this.parentElement.remove()" title="移除">×</button>
+    </div>
+  `;
+}
+
+function addCardRow(orderId) {
+  const wrap = document.getElementById('cards-wrap-' + orderId);
+  const idx = wrap.querySelectorAll('[data-card-row]').length;
+  wrap.insertAdjacentHTML('beforeend', cardRowHtml({
+    cardId: deckCatalog[0]?.id || 'major_00_fool',
+    isReversed: false,
+    positionTitle: `輔助牌 ${idx + 1}`
+  }));
+}
+
+async function toggleRecord(dKey) {
+  const btn = document.getElementById('rec-btn-' + dKey);
+  if (activeRecorder && activeRecordingKey === dKey) {
+    activeRecorder.stop();
+    btn.textContent = '開始錄音';
+    btn.classList.remove('rose');
+    btn.classList.add('secondary');
+    activeRecorder = null;
+    activeRecordingKey = null;
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mime = MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+    const recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    recordedChunks = [];
+    recorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+    recorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(recordedChunks, { type: recorder.mimeType || 'audio/mp4' });
+      const ext = (recorder.mimeType || '').includes('webm') ? 'webm' : 'm4a';
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const b64 = String(reader.result).split(',')[1];
+        mediaDrafts[dKey] = Object.assign(mediaDrafts[dKey] || {}, { audioBase64: b64, audioExt: ext });
+        const url = URL.createObjectURL(blob);
+        document.getElementById('audio-preview-' + dKey).innerHTML = `<audio controls src="${url}" style="width:100%; max-width:360px;"></audio><div class="ok">已錄製語音（.${ext}），送出時自動上傳</div>`;
+      };
+      reader.readAsDataURL(blob);
+    };
+    recorder.start();
+    activeRecorder = recorder;
+    activeRecordingKey = dKey;
+    btn.textContent = '停止錄音';
+    btn.classList.remove('secondary');
+    btn.classList.add('rose');
+  } catch (e) {
+    alert('無法開啟麥克風，請允許權限或直接上傳手機語音備忘錄 (.m4a)。');
+  }
+}
+
+function onAudioFile(dKey, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const ext = (file.name.split('.').pop() || 'm4a').toLowerCase();
+  const reader = new FileReader();
+  reader.onloadend = () => {
+    const b64 = String(reader.result).split(',')[1];
+    mediaDrafts[dKey] = Object.assign(mediaDrafts[dKey] || {}, { audioBase64: b64, audioExt: ext });
+    const url = URL.createObjectURL(file);
+    document.getElementById('audio-preview-' + dKey).innerHTML = `<audio controls src="${url}" style="width:100%; max-width:360px;"></audio><div class="ok">已選擇音檔：${escapeHtml(file.name)}</div>`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function onPhotoFile(dKey, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+  const reader = new FileReader();
+  reader.onloadend = () => {
+    const b64 = String(reader.result).split(',')[1];
+    mediaDrafts[dKey] = Object.assign(mediaDrafts[dKey] || {}, { photoBase64: b64, photoExt: ext });
+    document.getElementById('photo-preview-' + dKey).innerHTML = `<img class="preview-img" src="${reader.result}" alt="預覽" />`;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function submitReply(orderId) {
+  const msgEl = document.getElementById('status-msg-' + orderId);
+  msgEl.className = 'meta';
+  msgEl.textContent = '送出中...';
+  const wrap = document.getElementById('cards-wrap-' + orderId);
+  const drawnCards = Array.from(wrap.querySelectorAll('[data-card-row]')).map(row => ({
+    positionTitle: row.querySelector('[data-pos]').value.trim() || '牌面指引',
+    cardId: row.querySelector('[data-card-id]').value,
+    isReversed: row.querySelector('[data-reversed]').value === 'true'
+  }));
+  const salaReply = document.getElementById('reply-text-' + orderId).value.trim();
+  const dKey = 'tarot_' + orderId;
+  const draft = mediaDrafts[dKey] || {};
+  const payload = { drawnCards, salaReply };
+  if (draft.audioBase64) { payload.audioBase64 = draft.audioBase64; payload.audioExt = draft.audioExt; }
+  if (draft.photoBase64) { payload.photoBase64 = draft.photoBase64; payload.photoExt = draft.photoExt; }
+
+  const res = await fetch(`/api/admin/consultations/${orderId}/reply`, {
+    method: 'POST', headers: authHeaders(), body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!res.ok) { msgEl.className = 'err'; msgEl.textContent = data.error || '送出失敗'; return; }
+  delete mediaDrafts[dKey];
+  msgEl.className = 'ok';
+  msgEl.textContent = '已送出解答！客人現在就能在 App 拆封牌面與回覆。';
+  setTimeout(() => loadOrders(), 700);
+}
+
+async function submitCandleComplete(candleId) {
+  const msgEl = document.getElementById('candle-msg-' + candleId);
+  msgEl.className = 'meta';
+  msgEl.textContent = '送出中...';
+  const salaNote = document.getElementById('candle-note-' + candleId).value.trim();
+  const dKey = 'candle_' + candleId;
+  const draft = mediaDrafts[dKey] || {};
+  const payload = { salaNote };
+  if (draft.audioBase64) { payload.audioBase64 = draft.audioBase64; payload.audioExt = draft.audioExt; }
+  if (draft.photoBase64) { payload.photoBase64 = draft.photoBase64; payload.photoExt = draft.photoExt; }
+
+  const res = await fetch(`/api/admin/candles/${candleId}/complete`, {
+    method: 'POST', headers: authHeaders(), body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!res.ok) { msgEl.className = 'err'; msgEl.textContent = data.error || '送出失敗'; return; }
+  delete mediaDrafts[dKey];
+  msgEl.className = 'ok';
+  msgEl.textContent = '已寄出本月燭光回信！客人可在 App 查看實拍照與祝福。';
+  setTimeout(() => loadCandles(), 700);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+if (adminToken) { initDashboard(); }
+</script>
+</body>
+</html>

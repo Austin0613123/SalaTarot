@@ -1,0 +1,518 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A9136E777E340A8CF0E2F7E2 /* RiderWaiteTarotApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E284F5D84B018FB6C52483 /* RiderWaiteTarotApp.swift */; };
+		76A52617E2CCE3771F645997 /* TarotCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A891FE8234544947F32B50F /* TarotCard.swift */; };
+		90D29CB276E6E11999261087 /* AngelCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1F22A9B38EE85BCE990C6B2 /* AngelCard.swift */; };
+		C720C22406E568539A8C423A /* SpreadType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33EEE4ADFD966D72900069C7 /* SpreadType.swift */; };
+		17CA23A6B56336D206720D74 /* ReadingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEC0B3560233954F58BC3135 /* ReadingRecord.swift */; };
+		75D6957F32B6042E04B1566C /* Consultation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7C6A8364714DAD995BD2AD3 /* Consultation.swift */; };
+		F3797B3FB98D33B30935DEB8 /* CandleOrder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C53B07734BB9CDDC7E15DFF /* CandleOrder.swift */; };
+		73384AE9ADFB9A579C60293B /* major_arcana.json in Resources */ = {isa = PBXBuildFile; fileRef = 26433A54D054CC1FEEC2D8A7 /* major_arcana.json */; };
+		054258DE72BD576F6CE44C10 /* minor_arcana.json in Resources */ = {isa = PBXBuildFile; fileRef = 3285F12CB15E92800EEC744D /* minor_arcana.json */; };
+		DD322952A6C9B4999C76993F /* angel_cards.json in Resources */ = {isa = PBXBuildFile; fileRef = 3307247B7C09A793A2FB7E81 /* angel_cards.json */; };
+		F220AC03AA035A235C6988EB /* DeckRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEE90B63E0A9511B148E3CCE /* DeckRepository.swift */; };
+		9CA027A8D664EDECDDB82F77 /* TarotReadingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A039BAD34D29CA7D6109E5 /* TarotReadingEngine.swift */; };
+		96300FAA340E31C7FEEDA090 /* ReadingStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93AFA159A238E3ACEA2B383 /* ReadingStorage.swift */; };
+		2DED98C2FFCEE5701915AD2B /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A525DA4DC5815E76D19B3E1 /* HapticManager.swift */; };
+		B2A1D617176257FCA16ADD50 /* UserProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDC3E343CB8EB30DE243F04F /* UserProfileStore.swift */; };
+		C9C0A6B11738D9C077EE28B3 /* SalaAuthAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 800E83D1A9826F7CC0A7DBD5 /* SalaAuthAPI.swift */; };
+		E7D32AEB354C9B0433FCDA2F /* StoreKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 640947015D8DB4D6DC315734 /* StoreKitManager.swift */; };
+		8B5B44AD0019515BF0270188 /* ConsultationAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B0068D1B4A866A0D874E25A /* ConsultationAPI.swift */; };
+		90A7D898D1C2C5867F383F51 /* CandleAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19E2DAA8F74D4A1693A03207 /* CandleAPI.swift */; };
+		598AFA09A8EC97EBE583169D /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9BFB204F192600A21048D20 /* NotificationManager.swift */; };
+		AF63D04F3E42372D70487AC8 /* SoundEffectManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17EFF8B398C0DFF867FBBFF3 /* SoundEffectManager.swift */; };
+		806DE9D6D15F9352182E2879 /* AstrologyEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62142BF53D823B52CBDB7ADC /* AstrologyEngine.swift */; };
+		DB9054F2CBD1734335F5D708 /* DailyScoreEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48966AC4FB3F16A952E9B647 /* DailyScoreEngine.swift */; };
+		E15D9DB7A5C6A8693E9CA9F9 /* WeeklySummaryEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB251F19D6A0FD51032DD6AA /* WeeklySummaryEngine.swift */; };
+		FB7AFABC9B100FAF15DE12F8 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A509E1084515EA32E23C8F0 /* AppTheme.swift */; };
+		F7610233B1C6E0E9B19568C0 /* StarfieldBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D2D2BDBF01535E0E23F3C6B /* StarfieldBackgroundView.swift */; };
+		AC9649DF1A736A5DBEF271BF /* CardArtworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E58C136CB2820DD27A989228 /* CardArtworkView.swift */; };
+		D82469B57E781C46EB43530D /* FlipCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49A483CDF7DF2EF06E4ECC49 /* FlipCardView.swift */; };
+		08D1DF85D457A7D8877BE329 /* CardFanPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12BD658F058B344D0822A258 /* CardFanPickerView.swift */; };
+		A745A4B7B6C476D488485024 /* VoicePlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89D7853F0048834563FAF131 /* VoicePlayerView.swift */; };
+		9FE53EFE78A7FE2F5DB19E4D /* CardZoomSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBE10C0AFBB2A814C1220AB2 /* CardZoomSheetView.swift */; };
+		C0562AFD8E195E25A02CF1CE /* SalaShareCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33DB19E3300E750F48459378 /* SalaShareCardView.swift */; };
+		D8A7EA049DDECDB89A4D8563 /* WelcomeLoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8DDA4A58E8CE2CBD9F69287 /* WelcomeLoginView.swift */; };
+		7B84CEFF81DB9858CC3C0453 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66456A7C7F9AF51827B7FB28 /* HomeView.swift */; };
+		4117E45EE49356DD58F5EF3C /* NatalChartSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F74BFA8C90881870FAC6892 /* NatalChartSheetView.swift */; };
+		AA1984E39BAFA0B7629ECD8A /* DailyFortuneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A56CB439D7C1BFD8E9DEAF5C /* DailyFortuneView.swift */; };
+		9DFC9529B2519B2BA3262173 /* QuestionReadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E616C3B4DE661A2CF18758FB /* QuestionReadingView.swift */; };
+		D873C15B8EDE8385852CD693 /* AngelGuidanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E45C64D35A3A6F0DB1EA416B /* AngelGuidanceView.swift */; };
+		3D87E106C8292F0A1779172B /* SalaConsultationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 565D2E7371A86756F55FD5E1 /* SalaConsultationView.swift */; };
+		0BEBCE5FB14FC43449019FC7 /* SalaCandleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6CF04D8FEF33A0D0625C65 /* SalaCandleView.swift */; };
+		A663B5607E938ACA06186394 /* CardGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 364D52B1B827D884FCA6A89E /* CardGalleryView.swift */; };
+		D5F9AC294C040D7E89C5E74D /* FortuneCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80CFD6634BF9472DA047A819 /* FortuneCalendarView.swift */; };
+		D3E690CA8926AF981BF838F1 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098D92FA6E060BF4520362E6 /* HistoryView.swift */; };
+		CBE6CD95C502FAE8B1169AE6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B74F891B0F621D2DD13F82B4 /* Assets.xcassets */; };
+		FAC4E1A7004F0357218BCDFB /* Sounds/card_tick.wav in Resources */ = {isa = PBXBuildFile; fileRef = FB4A5FABEDFAB5DCF804ED41 /* Sounds/card_tick.wav */; };
+		E2C76E487E2B93A9329E6605 /* Sounds/card_shuffle.wav in Resources */ = {isa = PBXBuildFile; fileRef = 4DB4A12E48C9F4615C122AFE /* Sounds/card_shuffle.wav */; };
+		5F78C6F7CE240215C4FB89A0 /* Sounds/card_chime.wav in Resources */ = {isa = PBXBuildFile; fileRef = 2F5C152E7E0F47510C65E4A9 /* Sounds/card_chime.wav */; };
+		3840950794D2B828C79AEB94 /* Sounds/wax_seal.wav in Resources */ = {isa = PBXBuildFile; fileRef = A221DF8A92DF7A0E4BD2E9E3 /* Sounds/wax_seal.wav */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		FA3B480ABC5A7E7C1C616706 /* RiderWaiteTarot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RiderWaiteTarot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E2E284F5D84B018FB6C52483 /* RiderWaiteTarotApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RiderWaiteTarotApp.swift"; sourceTree = "<group>"; };
+		9A891FE8234544947F32B50F /* TarotCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TarotCard.swift"; sourceTree = "<group>"; };
+		B1F22A9B38EE85BCE990C6B2 /* AngelCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AngelCard.swift"; sourceTree = "<group>"; };
+		33EEE4ADFD966D72900069C7 /* SpreadType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SpreadType.swift"; sourceTree = "<group>"; };
+		FEC0B3560233954F58BC3135 /* ReadingRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReadingRecord.swift"; sourceTree = "<group>"; };
+		C7C6A8364714DAD995BD2AD3 /* Consultation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Consultation.swift"; sourceTree = "<group>"; };
+		5C53B07734BB9CDDC7E15DFF /* CandleOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CandleOrder.swift"; sourceTree = "<group>"; };
+		26433A54D054CC1FEEC2D8A7 /* major_arcana.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "major_arcana.json"; sourceTree = "<group>"; };
+		3285F12CB15E92800EEC744D /* minor_arcana.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "minor_arcana.json"; sourceTree = "<group>"; };
+		3307247B7C09A793A2FB7E81 /* angel_cards.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "angel_cards.json"; sourceTree = "<group>"; };
+		EEE90B63E0A9511B148E3CCE /* DeckRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DeckRepository.swift"; sourceTree = "<group>"; };
+		F6A039BAD34D29CA7D6109E5 /* TarotReadingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TarotReadingEngine.swift"; sourceTree = "<group>"; };
+		C93AFA159A238E3ACEA2B383 /* ReadingStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReadingStorage.swift"; sourceTree = "<group>"; };
+		6A525DA4DC5815E76D19B3E1 /* HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HapticManager.swift"; sourceTree = "<group>"; };
+		FDC3E343CB8EB30DE243F04F /* UserProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UserProfileStore.swift"; sourceTree = "<group>"; };
+		800E83D1A9826F7CC0A7DBD5 /* SalaAuthAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SalaAuthAPI.swift"; sourceTree = "<group>"; };
+		640947015D8DB4D6DC315734 /* StoreKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StoreKitManager.swift"; sourceTree = "<group>"; };
+		9B0068D1B4A866A0D874E25A /* ConsultationAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ConsultationAPI.swift"; sourceTree = "<group>"; };
+		19E2DAA8F74D4A1693A03207 /* CandleAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CandleAPI.swift"; sourceTree = "<group>"; };
+		E9BFB204F192600A21048D20 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NotificationManager.swift"; sourceTree = "<group>"; };
+		17EFF8B398C0DFF867FBBFF3 /* SoundEffectManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SoundEffectManager.swift"; sourceTree = "<group>"; };
+		62142BF53D823B52CBDB7ADC /* AstrologyEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AstrologyEngine.swift"; sourceTree = "<group>"; };
+		48966AC4FB3F16A952E9B647 /* DailyScoreEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DailyScoreEngine.swift"; sourceTree = "<group>"; };
+		CB251F19D6A0FD51032DD6AA /* WeeklySummaryEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WeeklySummaryEngine.swift"; sourceTree = "<group>"; };
+		1A509E1084515EA32E23C8F0 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppTheme.swift"; sourceTree = "<group>"; };
+		7D2D2BDBF01535E0E23F3C6B /* StarfieldBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StarfieldBackgroundView.swift"; sourceTree = "<group>"; };
+		E58C136CB2820DD27A989228 /* CardArtworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CardArtworkView.swift"; sourceTree = "<group>"; };
+		49A483CDF7DF2EF06E4ECC49 /* FlipCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FlipCardView.swift"; sourceTree = "<group>"; };
+		12BD658F058B344D0822A258 /* CardFanPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CardFanPickerView.swift"; sourceTree = "<group>"; };
+		89D7853F0048834563FAF131 /* VoicePlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VoicePlayerView.swift"; sourceTree = "<group>"; };
+		FBE10C0AFBB2A814C1220AB2 /* CardZoomSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CardZoomSheetView.swift"; sourceTree = "<group>"; };
+		33DB19E3300E750F48459378 /* SalaShareCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SalaShareCardView.swift"; sourceTree = "<group>"; };
+		B8DDA4A58E8CE2CBD9F69287 /* WelcomeLoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WelcomeLoginView.swift"; sourceTree = "<group>"; };
+		66456A7C7F9AF51827B7FB28 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HomeView.swift"; sourceTree = "<group>"; };
+		8F74BFA8C90881870FAC6892 /* NatalChartSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NatalChartSheetView.swift"; sourceTree = "<group>"; };
+		A56CB439D7C1BFD8E9DEAF5C /* DailyFortuneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DailyFortuneView.swift"; sourceTree = "<group>"; };
+		E616C3B4DE661A2CF18758FB /* QuestionReadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "QuestionReadingView.swift"; sourceTree = "<group>"; };
+		E45C64D35A3A6F0DB1EA416B /* AngelGuidanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AngelGuidanceView.swift"; sourceTree = "<group>"; };
+		565D2E7371A86756F55FD5E1 /* SalaConsultationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SalaConsultationView.swift"; sourceTree = "<group>"; };
+		DF6CF04D8FEF33A0D0625C65 /* SalaCandleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SalaCandleView.swift"; sourceTree = "<group>"; };
+		364D52B1B827D884FCA6A89E /* CardGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CardGalleryView.swift"; sourceTree = "<group>"; };
+		80CFD6634BF9472DA047A819 /* FortuneCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FortuneCalendarView.swift"; sourceTree = "<group>"; };
+		098D92FA6E060BF4520362E6 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HistoryView.swift"; sourceTree = "<group>"; };
+		B74F891B0F621D2DD13F82B4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		CC7DF1D869158C319B348B2D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
+		C1E2D5A3AE46C966962E01DA /* SalaProducts.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SalaProducts.storekit"; sourceTree = "<group>"; };
+		FB4A5FABEDFAB5DCF804ED41 /* Sounds/card_tick.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Sounds/card_tick.wav"; sourceTree = "<group>"; };
+		4DB4A12E48C9F4615C122AFE /* Sounds/card_shuffle.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Sounds/card_shuffle.wav"; sourceTree = "<group>"; };
+		2F5C152E7E0F47510C65E4A9 /* Sounds/card_chime.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Sounds/card_chime.wav"; sourceTree = "<group>"; };
+		A221DF8A92DF7A0E4BD2E9E3 /* Sounds/wax_seal.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = "Sounds/wax_seal.wav"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CF5BDB0BEAFE176F9629192A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DF891E785808226D241F246E = {
+			isa = PBXGroup;
+			children = (
+				AA9BFA3EADD0ABDC42A647B6 /* RiderWaiteTarot */,
+				5151B46607EBC8890D8DFCC2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA9BFA3EADD0ABDC42A647B6 /* RiderWaiteTarot */ = {
+			isa = PBXGroup;
+			children = (
+				1C48CE29E4E135EE62951B22 /* App */,
+				BF657CFE8769AAE6C0570C29 /* Models */,
+				6535E22FD64924580060AA5F /* Data */,
+				6EE67047A4B2648DDBB08231 /* Services */,
+				4ACEE3D9AAF2685CA995A468 /* Theme */,
+				54FE5E34995DE10F87DF7B85 /* Components */,
+				58492F208780FA5EF3807E8F /* Views */,
+				A024F06580C79B7582C3806A /* Resources */,
+			);
+			path = RiderWaiteTarot;
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FA3B480ABC5A7E7C1C616706 /* RiderWaiteTarot.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1C48CE29E4E135EE62951B22 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				E2E284F5D84B018FB6C52483 /* RiderWaiteTarotApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		BF657CFE8769AAE6C0570C29 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				9A891FE8234544947F32B50F /* TarotCard.swift */,
+				B1F22A9B38EE85BCE990C6B2 /* AngelCard.swift */,
+				33EEE4ADFD966D72900069C7 /* SpreadType.swift */,
+				FEC0B3560233954F58BC3135 /* ReadingRecord.swift */,
+				C7C6A8364714DAD995BD2AD3 /* Consultation.swift */,
+				5C53B07734BB9CDDC7E15DFF /* CandleOrder.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		6535E22FD64924580060AA5F /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				26433A54D054CC1FEEC2D8A7 /* major_arcana.json */,
+				3285F12CB15E92800EEC744D /* minor_arcana.json */,
+				3307247B7C09A793A2FB7E81 /* angel_cards.json */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		6EE67047A4B2648DDBB08231 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				EEE90B63E0A9511B148E3CCE /* DeckRepository.swift */,
+				F6A039BAD34D29CA7D6109E5 /* TarotReadingEngine.swift */,
+				C93AFA159A238E3ACEA2B383 /* ReadingStorage.swift */,
+				6A525DA4DC5815E76D19B3E1 /* HapticManager.swift */,
+				FDC3E343CB8EB30DE243F04F /* UserProfileStore.swift */,
+				800E83D1A9826F7CC0A7DBD5 /* SalaAuthAPI.swift */,
+				640947015D8DB4D6DC315734 /* StoreKitManager.swift */,
+				9B0068D1B4A866A0D874E25A /* ConsultationAPI.swift */,
+				19E2DAA8F74D4A1693A03207 /* CandleAPI.swift */,
+				E9BFB204F192600A21048D20 /* NotificationManager.swift */,
+				17EFF8B398C0DFF867FBBFF3 /* SoundEffectManager.swift */,
+				62142BF53D823B52CBDB7ADC /* AstrologyEngine.swift */,
+				48966AC4FB3F16A952E9B647 /* DailyScoreEngine.swift */,
+				CB251F19D6A0FD51032DD6AA /* WeeklySummaryEngine.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		4ACEE3D9AAF2685CA995A468 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				1A509E1084515EA32E23C8F0 /* AppTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		54FE5E34995DE10F87DF7B85 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				7D2D2BDBF01535E0E23F3C6B /* StarfieldBackgroundView.swift */,
+				E58C136CB2820DD27A989228 /* CardArtworkView.swift */,
+				49A483CDF7DF2EF06E4ECC49 /* FlipCardView.swift */,
+				12BD658F058B344D0822A258 /* CardFanPickerView.swift */,
+				89D7853F0048834563FAF131 /* VoicePlayerView.swift */,
+				FBE10C0AFBB2A814C1220AB2 /* CardZoomSheetView.swift */,
+				33DB19E3300E750F48459378 /* SalaShareCardView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		58492F208780FA5EF3807E8F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B8DDA4A58E8CE2CBD9F69287 /* WelcomeLoginView.swift */,
+				66456A7C7F9AF51827B7FB28 /* HomeView.swift */,
+				8F74BFA8C90881870FAC6892 /* NatalChartSheetView.swift */,
+				A56CB439D7C1BFD8E9DEAF5C /* DailyFortuneView.swift */,
+				E616C3B4DE661A2CF18758FB /* QuestionReadingView.swift */,
+				E45C64D35A3A6F0DB1EA416B /* AngelGuidanceView.swift */,
+				565D2E7371A86756F55FD5E1 /* SalaConsultationView.swift */,
+				DF6CF04D8FEF33A0D0625C65 /* SalaCandleView.swift */,
+				364D52B1B827D884FCA6A89E /* CardGalleryView.swift */,
+				80CFD6634BF9472DA047A819 /* FortuneCalendarView.swift */,
+				098D92FA6E060BF4520362E6 /* HistoryView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A024F06580C79B7582C3806A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B74F891B0F621D2DD13F82B4 /* Assets.xcassets */,
+				CC7DF1D869158C319B348B2D /* Info.plist */,
+				C1E2D5A3AE46C966962E01DA /* SalaProducts.storekit */,
+				FB4A5FABEDFAB5DCF804ED41 /* Sounds/card_tick.wav */,
+				4DB4A12E48C9F4615C122AFE /* Sounds/card_shuffle.wav */,
+				2F5C152E7E0F47510C65E4A9 /* Sounds/card_chime.wav */,
+				A221DF8A92DF7A0E4BD2E9E3 /* Sounds/wax_seal.wav */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F4A3624F07ED9D3B07E62A4A /* RiderWaiteTarot */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7ADE71700E9404B10E13B577 /* Build configuration list for PBXNativeTarget "RiderWaiteTarot" */;
+			buildPhases = (
+				1CDF2F71A52B082132B04DFF /* Sources */,
+				CF5BDB0BEAFE176F9629192A /* Frameworks */,
+				C02F1309AF4906C92F1EAD44 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RiderWaiteTarot;
+			productName = RiderWaiteTarot;
+			productReference = FA3B480ABC5A7E7C1C616706 /* RiderWaiteTarot.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C67C6308EF47E5970E4FB489 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					F4A3624F07ED9D3B07E62A4A = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 12D04D787E90C9B967248BFD /* Build configuration list for PBXProject "RiderWaiteTarot" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh_TW;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				zh_TW,
+				en,
+				Base,
+			);
+			mainGroup = DF891E785808226D241F246E;
+			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F4A3624F07ED9D3B07E62A4A /* RiderWaiteTarot */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C02F1309AF4906C92F1EAD44 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				73384AE9ADFB9A579C60293B /* major_arcana.json in Resources */,
+				054258DE72BD576F6CE44C10 /* minor_arcana.json in Resources */,
+				DD322952A6C9B4999C76993F /* angel_cards.json in Resources */,
+				CBE6CD95C502FAE8B1169AE6 /* Assets.xcassets in Resources */,
+				FAC4E1A7004F0357218BCDFB /* Sounds/card_tick.wav in Resources */,
+				E2C76E487E2B93A9329E6605 /* Sounds/card_shuffle.wav in Resources */,
+				5F78C6F7CE240215C4FB89A0 /* Sounds/card_chime.wav in Resources */,
+				3840950794D2B828C79AEB94 /* Sounds/wax_seal.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1CDF2F71A52B082132B04DFF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A9136E777E340A8CF0E2F7E2 /* RiderWaiteTarotApp.swift in Sources */,
+				76A52617E2CCE3771F645997 /* TarotCard.swift in Sources */,
+				90D29CB276E6E11999261087 /* AngelCard.swift in Sources */,
+				C720C22406E568539A8C423A /* SpreadType.swift in Sources */,
+				17CA23A6B56336D206720D74 /* ReadingRecord.swift in Sources */,
+				75D6957F32B6042E04B1566C /* Consultation.swift in Sources */,
+				F3797B3FB98D33B30935DEB8 /* CandleOrder.swift in Sources */,
+				F220AC03AA035A235C6988EB /* DeckRepository.swift in Sources */,
+				9CA027A8D664EDECDDB82F77 /* TarotReadingEngine.swift in Sources */,
+				96300FAA340E31C7FEEDA090 /* ReadingStorage.swift in Sources */,
+				2DED98C2FFCEE5701915AD2B /* HapticManager.swift in Sources */,
+				B2A1D617176257FCA16ADD50 /* UserProfileStore.swift in Sources */,
+				C9C0A6B11738D9C077EE28B3 /* SalaAuthAPI.swift in Sources */,
+				E7D32AEB354C9B0433FCDA2F /* StoreKitManager.swift in Sources */,
+				8B5B44AD0019515BF0270188 /* ConsultationAPI.swift in Sources */,
+				90A7D898D1C2C5867F383F51 /* CandleAPI.swift in Sources */,
+				598AFA09A8EC97EBE583169D /* NotificationManager.swift in Sources */,
+				AF63D04F3E42372D70487AC8 /* SoundEffectManager.swift in Sources */,
+				806DE9D6D15F9352182E2879 /* AstrologyEngine.swift in Sources */,
+				DB9054F2CBD1734335F5D708 /* DailyScoreEngine.swift in Sources */,
+				E15D9DB7A5C6A8693E9CA9F9 /* WeeklySummaryEngine.swift in Sources */,
+				FB7AFABC9B100FAF15DE12F8 /* AppTheme.swift in Sources */,
+				F7610233B1C6E0E9B19568C0 /* StarfieldBackgroundView.swift in Sources */,
+				AC9649DF1A736A5DBEF271BF /* CardArtworkView.swift in Sources */,
+				D82469B57E781C46EB43530D /* FlipCardView.swift in Sources */,
+				08D1DF85D457A7D8877BE329 /* CardFanPickerView.swift in Sources */,
+				A745A4B7B6C476D488485024 /* VoicePlayerView.swift in Sources */,
+				9FE53EFE78A7FE2F5DB19E4D /* CardZoomSheetView.swift in Sources */,
+				C0562AFD8E195E25A02CF1CE /* SalaShareCardView.swift in Sources */,
+				D8A7EA049DDECDB89A4D8563 /* WelcomeLoginView.swift in Sources */,
+				7B84CEFF81DB9858CC3C0453 /* HomeView.swift in Sources */,
+				4117E45EE49356DD58F5EF3C /* NatalChartSheetView.swift in Sources */,
+				AA1984E39BAFA0B7629ECD8A /* DailyFortuneView.swift in Sources */,
+				9DFC9529B2519B2BA3262173 /* QuestionReadingView.swift in Sources */,
+				D873C15B8EDE8385852CD693 /* AngelGuidanceView.swift in Sources */,
+				3D87E106C8292F0A1779172B /* SalaConsultationView.swift in Sources */,
+				0BEBCE5FB14FC43449019FC7 /* SalaCandleView.swift in Sources */,
+				A663B5607E938ACA06186394 /* CardGalleryView.swift in Sources */,
+				D5F9AC294C040D7E89C5E74D /* FortuneCalendarView.swift in Sources */,
+				D3E690CA8926AF981BF838F1 /* HistoryView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		73BFC4993D558C2844970A56 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3C5BC6FE1E438E679FB7F74F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A45358D7F57D12409C956205 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = WXBR79DW83;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RiderWaiteTarot/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sala";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.austin0613.SalaTarot;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7A3CC3E65B4BE81911CE6871 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = WXBR79DW83;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RiderWaiteTarot/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sala";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.austin0613.SalaTarot;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12D04D787E90C9B967248BFD /* Build configuration list for PBXProject "RiderWaiteTarot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73BFC4993D558C2844970A56 /* Debug */,
+				3C5BC6FE1E438E679FB7F74F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7ADE71700E9404B10E13B577 /* Build configuration list for PBXNativeTarget "RiderWaiteTarot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A45358D7F57D12409C956205 /* Debug */,
+				7A3CC3E65B4BE81911CE6871 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C67C6308EF47E5970E4FB489 /* Project object */;
+}
