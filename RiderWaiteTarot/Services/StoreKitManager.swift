@@ -35,6 +35,7 @@ final class StoreKitManager: ObservableObject {
     @Published private(set) var productsByID: [String: Product] = [:]
     @Published private(set) var isLoaded = false
     @Published private(set) var isUsingLocalTestFallback = false
+    @Published private(set) var hasActiveCandleSubscription = false
 
     private var updatesTask: Task<Void, Never>?
 
@@ -86,6 +87,24 @@ final class StoreKitManager: ObservableObject {
 
     func purchase(candlePlan: CandlePlan) async throws -> CompletedPurchase {
         try await purchaseProduct(productID: candlePlan.productID, fallbackPrice: candlePlan.fallbackPrice)
+    }
+
+    func refreshActiveEntitlements() async {
+        var active = false
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let tx) = result,
+               tx.productID == CandlePlan.monthly.productID,
+               tx.revocationDate == nil {
+                active = true
+            }
+        }
+        hasActiveCandleSubscription = active
+    }
+
+    func restorePurchases() async throws -> Bool {
+        try await AppStore.sync()
+        await refreshActiveEntitlements()
+        return hasActiveCandleSubscription
     }
 
     private func purchaseProduct(productID: String, fallbackPrice: String) async throws -> CompletedPurchase {

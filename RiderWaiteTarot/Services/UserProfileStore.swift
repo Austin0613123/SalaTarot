@@ -292,6 +292,39 @@ final class UserProfileStore: ObservableObject {
         }
     }
 
+    func deleteAccount() async -> Bool {
+        // 訪客模式僅清除本機資料
+        if isGuest {
+            deleteToken()
+            authToken = nil
+            profile = nil
+            errorMessage = nil
+            UserDefaults.standard.removeObject(forKey: profileKey)
+            return true
+        }
+
+        guard let token = authToken ?? loadToken() else {
+            errorMessage = "登入狀態已失效，請重新登入後再刪除帳號。"
+            return false
+        }
+
+        errorMessage = nil
+        isSubmitting = true
+        defer { isSubmitting = false }
+
+        do {
+            try await SalaAuthAPI.shared.deleteAccount(token: token)
+            deleteToken()
+            authToken = nil
+            profile = nil
+            UserDefaults.standard.removeObject(forKey: profileKey)
+            return true
+        } catch {
+            errorMessage = error.localizedDescription
+            return false
+        }
+    }
+
     // MARK: - Profile Persistence
 
     private func load() {

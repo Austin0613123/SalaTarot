@@ -27,15 +27,20 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 
+from legal_pages import render_privacy_html, render_support_html, render_terms_html
+
 HOST = os.environ.get("HOST", "0.0.0.0")
 PORT = int(os.environ.get("PORT", "8787"))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(BASE_DIR)
-DB_PATH = os.environ.get("DB_PATH", os.path.join(BASE_DIR, "sala_users.db"))
-UPLOAD_AUDIO_DIR = os.path.join(BASE_DIR, "uploads", "audio")
-UPLOAD_PHOTO_DIR = os.path.join(BASE_DIR, "uploads", "photos")
+DATA_DIR = os.environ.get("SALA_DATA_DIR", BASE_DIR)
+os.makedirs(DATA_DIR, exist_ok=True)
+DB_PATH = os.environ.get("DB_PATH", os.path.join(DATA_DIR, "sala_users.db"))
+UPLOAD_AUDIO_DIR = os.path.join(DATA_DIR, "uploads", "audio")
+UPLOAD_PHOTO_DIR = os.path.join(DATA_DIR, "uploads", "photos")
 ADMIN_HTML_PATH = os.path.join(BASE_DIR, "admin.html")
 ADMIN_PASSWORD = os.environ.get("SALA_ADMIN_PASSWORD", "sala2026")
+SUPPORT_EMAIL = os.environ.get("SALA_SUPPORT_EMAIL", "austin0613123@gmail.com")
 
 os.makedirs(UPLOAD_AUDIO_DIR, exist_ok=True)
 os.makedirs(UPLOAD_PHOTO_DIR, exist_ok=True)
@@ -235,7 +240,11 @@ def init_db() -> None:
 
 
 def load_deck_catalog() -> list[dict[str, Any]]:
-    data_dir = os.path.join(PROJECT_ROOT, "RiderWaiteTarot", "Data")
+    candidate_dirs = [
+        os.path.join(PROJECT_ROOT, "RiderWaiteTarot", "Data"),
+        os.path.join(BASE_DIR, "data"),
+    ]
+    data_dir = next((d for d in candidate_dirs if os.path.isdir(d)), candidate_dirs[0])
     catalog: list[dict[str, Any]] = []
     for fn in ("major_arcana.json", "minor_arcana.json"):
         path = os.path.join(data_dir, fn)
@@ -383,7 +392,7 @@ class SalaAPIHandler(BaseHTTPRequestHandler):
     def send_cors_headers(self) -> None:
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Admin-Token")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
 
     def send_json(self, status: int, payload: dict[str, Any]) -> None:
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -528,6 +537,18 @@ class SalaAPIHandler(BaseHTTPRequestHandler):
 
         if path == "/health":
             self.send_json(200, {"status": "ok", "service": "Sala Backend v3"})
+            return
+
+        if path in ("/privacy", "/privacy/"):
+            self.send_html(200, render_privacy_html(SUPPORT_EMAIL))
+            return
+
+        if path in ("/terms", "/terms/"):
+            self.send_html(200, render_terms_html(SUPPORT_EMAIL))
+            return
+
+        if path in ("/support", "/support/", "/"):
+            self.send_html(200, render_support_html(SUPPORT_EMAIL))
             return
 
         if path in ("/admin", "/admin/"):
@@ -675,6 +696,9 @@ class SalaAPIHandler(BaseHTTPRequestHandler):
                     conn.execute("DELETE FROM sessions WHERE token = ?", (token,))
             self.send_json(200, {"ok": True})
             return
+        if path == "/api/account/delete":
+            self.handle_delete_account()
+            return
         if path == "/api/consultations":
             self.handle_create_consultation()
             return
@@ -706,6 +730,55 @@ class SalaAPIHandler(BaseHTTPRequestHandler):
             self.handle_admin_update_candle_settings()
             return
         self.send_json(404, {"error": "找不到路徑"})
+
+    def do_DELETE(self) -> None:
+        path = urlparse(self.path).path
+        if path == "/api/account":
+            self.handle_delete_account()
+            return
+        self.send_json(404, {"error": "找不到路徑"})
+
+    def handle_delete_account(self) -> None:
+        with get_db() as conn:
+            user = self.get_authenticated_user(conn)
+            if not user:
+                self.send_json(401, {"error": "登入狀態已失效，請重新登入"})
+                return
+            user_id = int(user["id"])
+
+            # 收集該使用者相關的媒體檔案以便一併清除
+            audio_files: list[str] = []
+            photo_files: list[str] = []
+            for table in ("consultations", "candle_orders"):
+                rows = conn.execute(
+                    f"SELECT audio_filename, photo_filename FROM {table} WHERE user_id = ?",
+                    (user_id,),
+                ).fetchall()
+                for r in rows:
+                    if r["audio_filename"]:
+                        audio_files.append(r["audio_filename"])
+                    if r["photo_filename"]:
+                        photo_files.append(r["photo_filename"])
+
+            conn.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,))
+            conn.execute("DELETE FROM consultations WHERE user_id = ?", (user_id,))
+            conn.execute("DELETE FROM candle_orders WHERE user_id = ?", (user_id,))
+            conn.execute("DELETE FROM users WHERE id = ?", (user_id,))
+
+        for fn in audio_files:
+            if SAFE_FILENAME_PATTERN.match(fn):
+                try:
+                    os.remove(os.path.join(UPLOAD_AUDIO_DIR, fn))
+                except OSError:
+                    pass
+        for fn in photo_files:
+            if SAFE_FILENAME_PATTERN.match(fn):
+                try:
+                    os.remove(os.path.join(UPLOAD_PHOTO_DIR, fn))
+                except OSError:
+                    pass
+
+        self.send_json(200, {"ok": True, "message": "帳號與所有個人資料已永久刪除"})
 
     def handle_register(self) -> None:
         data = self.read_json_body(max_bytes=65536)

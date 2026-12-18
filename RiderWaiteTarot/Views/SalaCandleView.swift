@@ -13,6 +13,7 @@ struct SalaCandleView: View {
     @State private var wishText: String = ""
 
     @State private var isSubmitting = false
+    @State private var isRestoring = false
     @State private var errorMessage: String?
     @State private var successBanner: String?
 
@@ -292,11 +293,53 @@ struct SalaCandleView: View {
             .opacity((isSubmitting || !canSubmitWish) ? 0.45 : 1.0)
 
             Text(selectedPlan == .monthly
-                 ? "透過 Apple App Store 訂閱，可隨時於 iPhone「設定 → 訂閱項目」取消續訂。"
+                 ? "「每月點蠟燭守護訂閱」為每月自動續訂方案（週期 1 個月，價格 \(storeKit.displayPrice(for: .monthly))）。確認購買後將由您的 Apple 帳號扣款；除非於當期結束前至少 24 小時關閉自動續訂，否則將自動續期並於到期前 24 小時內扣款。可隨時前往 iPhone「設定 → Apple 帳號 → 訂閱項目」管理或取消。"
                  : "透過 Apple App Store 安全付款，固定儀式日點燃後即可在下方查看實拍燭火與祝福。")
                 .font(.system(size: 11.5))
                 .foregroundColor(AppTheme.textSecondary)
                 .multilineTextAlignment(.center)
+                .lineSpacing(3)
+
+            HStack(spacing: 14) {
+                Button {
+                    Task { await restorePurchasesAction() }
+                } label: {
+                    if isRestoring {
+                        ProgressView()
+                            .scaleEffect(0.75)
+                    } else {
+                        Text("恢復購買")
+                    }
+                }
+                .disabled(isRestoring)
+
+                Text("·").foregroundColor(AppTheme.textSecondary.opacity(0.6))
+                Link("隱私權政策", destination: SalaAuthAPI.shared.privacyPolicyURL)
+                Text("·").foregroundColor(AppTheme.textSecondary.opacity(0.6))
+                Link("使用條款", destination: SalaAuthAPI.shared.termsOfUseURL)
+            }
+            .font(.system(size: 12, weight: .medium))
+            .foregroundColor(AppTheme.bronzeGold)
+            .padding(.top, 2)
+        }
+    }
+
+    private func restorePurchasesAction() async {
+        isRestoring = true
+        errorMessage = nil
+        successBanner = nil
+        defer { isRestoring = false }
+
+        do {
+            let hasActive = try await storeKit.restorePurchases()
+            HapticManager.success()
+            if hasActive {
+                successBanner = "已成功恢復您的「每月點蠟燭守護訂閱」資格。"
+            } else {
+                successBanner = "已向 App Store 完成同步，目前查無有效中的月費訂閱。"
+            }
+        } catch {
+            errorMessage = "恢復購買失敗：\(error.localizedDescription)"
         }
     }
 

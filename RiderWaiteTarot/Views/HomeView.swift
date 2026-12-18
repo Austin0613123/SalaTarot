@@ -20,6 +20,7 @@ struct HomeView: View {
     @State private var showProfileSheet = false
     @State private var showNatalChartSheet = false
     @State private var showAuthUpgradeSheet = false
+    @State private var showDeleteAccountConfirm = false
 
     @State private var editingName = ""
     @State private var editingBirthDate = Date()
@@ -854,6 +855,30 @@ struct HomeView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 8)
                         }
+
+                        Button(role: .destructive) {
+                            HapticManager.lightTap()
+                            showDeleteAccountConfirm = true
+                        } label: {
+                            Text(profileStore.isGuest ? "清除本機訪客資料" : "永久刪除帳號")
+                                .font(.system(size: 13, weight: .medium, design: .rounded))
+                                .foregroundColor(.red.opacity(0.82))
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 6)
+                        }
+                        .disabled(profileStore.isSubmitting)
+
+                        Divider().opacity(0.4).padding(.vertical, 4)
+
+                        HStack(spacing: 18) {
+                            Link("隱私權政策", destination: SalaAuthAPI.shared.privacyPolicyURL)
+                            Link("使用條款", destination: SalaAuthAPI.shared.termsOfUseURL)
+                            Link("技術支援", destination: SalaAuthAPI.shared.supportURL)
+                        }
+                        .font(.system(size: 12, weight: .regular))
+                        .foregroundColor(AppTheme.textSecondary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.bottom, 6)
                     }
                     .padding(22)
                 }
@@ -867,6 +892,27 @@ struct HomeView: View {
                     }
                     .foregroundColor(AppTheme.espressoInk)
                 }
+            }
+            .alert(
+                profileStore.isGuest ? "清除本機訪客資料？" : "永久刪除帳號？",
+                isPresented: $showDeleteAccountConfirm
+            ) {
+                Button("取消", role: .cancel) {}
+                Button("確認刪除", role: .destructive) {
+                    Task {
+                        let ok = await profileStore.deleteAccount()
+                        if ok {
+                            HapticManager.success()
+                            showProfileSheet = false
+                        }
+                    }
+                }
+            } message: {
+                Text(
+                    profileStore.isGuest
+                    ? "將清除您在本機的訪客星盤資料，並返回登入畫面。"
+                    : "刪除後，您的會員帳號、星盤資料、塔羅親算與點蠟燭預約紀錄將立即從伺服器永久移除且無法復原。若您有每月點蠟燭訂閱，請記得另於 iPhone「設定 → Apple 帳號 → 訂閱項目」中取消續訂。"
+                )
             }
         }
     }

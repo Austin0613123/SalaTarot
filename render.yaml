@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: sala-tarot-backend
+    runtime: docker
+    rootDir: SalaBackend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    plan: starter
+    disk:
+      name: sala-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: SALA_DATA_DIR
+        value: /data
+      - key: SALA_ADMIN_PASSWORD
+        sync: false
+      - key: SALA_SUPPORT_EMAIL
+        value: austin0613123@gmail.com
